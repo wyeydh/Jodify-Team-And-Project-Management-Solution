@@ -181,7 +181,7 @@ export default function LandingPage() {
       )}
 
       {loadingComplete && (
-        <div className="min-h-screen bg-gray-950 text-gray-100 transition-colors duration-300 overflow-x-clip animate-fade-in bg-hd-grid">
+        <div className="min-h-screen bg-slate-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300 overflow-x-clip animate-fade-in bg-hd-grid">
           {/* 1. Header / Navbar */}
           <LandingNavbar />
 
@@ -296,10 +296,10 @@ export default function LandingPage() {
                       <div className={`w-14 h-14 rounded-2xl ${feat.iconBg} flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shadow-md`}>
                         <Icon className="w-7 h-7" />
                       </div>
-                      <h4 className="text-xl font-bold mb-3 text-white group-hover:text-primary-400 transition-colors">
+                      <h4 className="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                         {feat.title}
                       </h4>
-                      <p className="text-gray-400 text-sm leading-relaxed">
+                      <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
                         {feat.desc}
                       </p>
                     </div>
@@ -453,26 +453,26 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="py-24 border-t border-gray-800/80 relative">
+      <section id="pricing" className="py-24 border-t border-gray-200 dark:border-gray-800/80 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-primary-500/10 text-primary-400 border border-primary-500/20 text-xs font-bold uppercase tracking-wider mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20 text-xs font-bold uppercase tracking-wider mb-3">
               Transparent Pricing
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
               Plans Built for Growing Teams
             </h2>
-            <p className="mt-3 text-gray-400 text-sm sm:text-base">
+            <p className="mt-3 text-gray-600 dark:text-gray-400 text-sm sm:text-base">
               Start free and scale effortlessly as your organization expands.
             </p>
 
             {/* Billing Toggle */}
-            <div className="mt-7 inline-flex items-center p-1.5 rounded-2xl bg-gray-900 border border-gray-800">
+            <div className="mt-7 inline-flex items-center p-1.5 rounded-2xl bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
               <button
                 type="button"
                 onClick={() => setAnnualBilling(false)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 ${
-                  !annualBilling ? 'bg-[#2563EB] text-white shadow-md' : 'text-gray-400 hover:text-white'
+                  !annualBilling ? 'bg-[#2563EB] text-white shadow-md' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
                 Monthly
@@ -481,7 +481,7 @@ export default function LandingPage() {
                 type="button"
                 onClick={() => setAnnualBilling(true)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 flex items-center gap-1.5 ${
-                  annualBilling ? 'bg-[#2563EB] text-white shadow-md' : 'text-gray-400 hover:text-white'
+                  annualBilling ? 'bg-[#2563EB] text-white shadow-md' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
                 Annual
@@ -538,7 +538,7 @@ export default function LandingPage() {
                   <div className="absolute -top-12 -right-12 w-36 h-36 bg-gradient-to-br from-blue-500/20 via-amber-300/10 to-transparent rounded-full blur-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-xl font-bold text-white group-hover:text-primary-400 transition-colors">
+                      <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                         {plan.name}
                       </h3>
                       {plan.popular && (
@@ -548,11 +548,11 @@ export default function LandingPage() {
                       )}
                     </div>
                     <div className="flex items-baseline gap-1.5 mb-2">
-                      <span className="text-4xl font-black text-white">{plan.price}</span>
-                      {plan.price !== 'Custom' && <span className="text-sm text-gray-400">/user/mo</span>}
+                      <span className="text-4xl font-black text-gray-900 dark:text-white">{plan.price}</span>
+                      {plan.price !== 'Custom' && <span className="text-sm text-gray-500 dark:text-gray-400">/user/mo</span>}
                     </div>
-                    <p className="text-sm text-gray-400 mb-6">{plan.desc}</p>
-                    <ul className="space-y-3 text-sm text-gray-300">
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">{plan.desc}</p>
+                    <ul className="space-y-3 text-sm text-gray-700 dark:text-gray-300">
                       {plan.features.map((f) => (
                         <li key={f} className="flex items-center gap-2.5">
                           <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" />
@@ -581,19 +581,19 @@ export default function LandingPage() {
       </section>
 
       {/* About Us Section */}
-      <section id="about" className="py-24 bg-gray-900/40 border-t border-gray-800/80">
+      <section id="about" className="py-24 bg-gray-100/70 dark:bg-gray-900/40 border-t border-gray-200 dark:border-gray-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="inline-block px-3.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-300/25 text-xs font-bold uppercase tracking-wider mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 text-amber-600 dark:text-amber-300 border border-amber-400/30 text-xs font-bold uppercase tracking-wider mb-3">
               About JODIFY
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight">
               Built for Modern Engineering &amp; Operations Teams
             </h2>
-            <p className="mt-4 text-gray-300 leading-relaxed">
+            <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">
               JODIFY unifies project tracking, Kanban task boards, attendance, leave management, and enterprise analytics into one fast, role-secured workspace.
             </p>
-            <p className="mt-3 text-gray-400 text-sm leading-relaxed">
+            <p className="mt-3 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
               Designed with separate Employee, Team Leader, and Admin Command Center portals backed by PostgreSQL and JWT security, JODIFY keeps every department aligned without clutter.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -620,8 +620,8 @@ export default function LandingPage() {
                   <div className={`w-11 h-11 rounded-xl ${item.color} flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <p className="text-2xl font-black text-white group-hover:text-primary-400 transition-colors">{item.value}</p>
-                  <p className="text-xs text-gray-400 mt-1">{item.label}</p>
+                  <p className="text-2xl font-black text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{item.value}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{item.label}</p>
                 </div>
               );
             })}
@@ -630,16 +630,16 @@ export default function LandingPage() {
       </section>
 
       {/* Contact Us Section */}
-      <section id="contact" className="py-24 border-t border-gray-800/80">
+      <section id="contact" className="py-24 border-t border-gray-200 dark:border-gray-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-primary-500/10 text-primary-400 border border-primary-500/20 text-xs font-bold uppercase tracking-wider mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20 text-xs font-bold uppercase tracking-wider mb-3">
               Contact Us
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight">
               Get in Touch with JODIFY
             </h2>
-            <p className="mt-3 text-gray-400 text-sm sm:text-base">
+            <p className="mt-3 text-gray-600 dark:text-gray-400 text-sm sm:text-base">
               Questions about onboarding, pricing, or enterprise setup? We&apos;re here to help.
             </p>
           </div>
@@ -659,8 +659,8 @@ export default function LandingPage() {
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-gray-400">{info.title}</p>
-                      <p className="text-sm font-bold text-white mt-0.5 group-hover:text-primary-400 transition-colors">{info.value}</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{info.title}</p>
+                      <p className="text-sm font-bold text-gray-900 dark:text-white mt-0.5 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{info.value}</p>
                       <p className="text-xs text-gray-500 mt-0.5">{info.sub}</p>
                     </div>
                   </div>
@@ -669,9 +669,9 @@ export default function LandingPage() {
             </div>
 
             {/* Interactive Contact Form */}
-            <div className="lg:col-span-3 card p-8 border border-white/[0.08]">
-              <h3 className="text-xl font-bold text-white mb-1">Send Us a Message</h3>
-              <p className="text-xs text-gray-400 mb-6">Fill out the form below and our team will reach out.</p>
+            <div className="lg:col-span-3 card p-8">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">Send Us a Message</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-6">Fill out the form below and our team will reach out.</p>
               <form onSubmit={handleContactSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <input

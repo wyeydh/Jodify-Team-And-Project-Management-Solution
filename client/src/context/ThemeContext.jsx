@@ -1,22 +1,38 @@
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+
+const THEME_STORAGE_KEY = 'jodify_theme';
 
 const ThemeContext = createContext({
   theme: 'dark',
   toggleTheme: () => {},
+  setTheme: () => {},
 });
 
 export function ThemeProvider({ children }) {
+  const [theme, setThemeState] = useState(() => {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY) || localStorage.getItem('Jodify_theme');
+    return saved === 'light' || saved === 'dark' ? saved : 'dark';
+  });
+
   useEffect(() => {
-    // Permanently enforce Dark Mode across the entire application
     const root = document.documentElement;
-    root.classList.add('dark');
-    root.classList.remove('light');
-    localStorage.setItem('Jodify_theme', 'dark');
-    localStorage.setItem('jodify_theme', 'dark');
-  }, []);
+    if (theme === 'dark') {
+      root.classList.add('dark');
+      root.classList.remove('light');
+    } else {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    }
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    localStorage.setItem('Jodify_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   return (
-    <ThemeContext.Provider value={{ theme: 'dark', toggleTheme: () => {} }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme: setThemeState }}>
       {children}
     </ThemeContext.Provider>
   );
