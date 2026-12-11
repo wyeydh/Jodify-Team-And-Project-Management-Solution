@@ -145,11 +145,10 @@ export default function LandingNavbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-white/[0.08] transition-all duration-300 ${
-        scrolled
-          ? 'bg-gray-950/55 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-          : 'bg-gray-950/30 backdrop-blur-md'
-      }`}
+      className={`sticky top-0 z-50 border-b border-white/[0.08] transition-all duration-300 ${scrolled
+        ? 'bg-gray-950/55 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
+        : 'bg-gray-950/30 backdrop-blur-md'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
@@ -160,7 +159,8 @@ export default function LandingNavbar() {
             className="flex items-center gap-3 group shrink-0"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 via-primary-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-primary-500/25 group-hover:scale-105 group-hover:shadow-primary-500/40 transition-all duration-300">
-              <Zap className="w-5 h-5 text-white" />
+              {/* <Zap className="w-5 h-5 text-white" /> */}
+              <img src="jodify-logo.svg" />
             </div>
             <div className="flex flex-col">
               <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-primary-500 via-indigo-400 to-primary-400 bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
@@ -189,17 +189,15 @@ export default function LandingNavbar() {
                     <button
                       type="button"
                       onClick={() => setSolutionsOpen((prev) => !prev)}
-                      className={`relative py-2 inline-flex items-center gap-1 transition-colors duration-200 ease-out ${
-                        isActive || solutionsOpen
-                          ? 'text-primary-400'
-                          : 'text-gray-300 hover:text-primary-400'
-                      }`}
+                      className={`relative py-2 inline-flex items-center gap-1 transition-colors duration-200 ease-out ${isActive || solutionsOpen
+                        ? 'text-primary-400'
+                        : 'text-gray-300 hover:text-primary-400'
+                        }`}
                     >
                       <span>{item.label}</span>
                       <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ease-out ${
-                          solutionsOpen ? 'rotate-180 text-primary-400' : ''
-                        }`}
+                        className={`w-4 h-4 transition-transform duration-200 ease-out ${solutionsOpen ? 'rotate-180 text-primary-400' : ''
+                          }`}
                       />
                       {isActive && (
                         <motion.span
@@ -254,11 +252,10 @@ export default function LandingNavbar() {
                   key={item.label}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href, item.href)}
-                  className={`relative py-2 transition-colors duration-200 ease-out ${
-                    isActive
-                      ? 'text-primary-400'
-                      : 'text-gray-300 hover:text-primary-400'
-                  }`}
+                  className={`relative py-2 transition-colors duration-200 ease-out ${isActive
+                    ? 'text-primary-400'
+                    : 'text-gray-300 hover:text-primary-400'
+                    }`}
                 >
                   {item.label}
                   {isActive && (
@@ -336,9 +333,8 @@ export default function LandingNavbar() {
                       >
                         <span>{item.label}</span>
                         <ChevronDown
-                          className={`w-4 h-4 transition-transform duration-200 ${
-                            mobileSolutionsOpen ? 'rotate-180 text-primary-400' : ''
-                          }`}
+                          className={`w-4 h-4 transition-transform duration-200 ${mobileSolutionsOpen ? 'rotate-180 text-primary-400' : ''
+                            }`}
                         />
                       </button>
                       <AnimatePresence>
@@ -376,11 +372,10 @@ export default function LandingNavbar() {
                     key={item.label}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href, item.href)}
-                    className={`block px-4 py-2.5 rounded-xl text-base font-medium transition-colors ${
-                      isActive
-                        ? 'bg-gray-800 text-primary-400'
-                        : 'text-gray-200 hover:bg-gray-800'
-                    }`}
+                    className={`block px-4 py-2.5 rounded-xl text-base font-medium transition-colors ${isActive
+                      ? 'bg-gray-800 text-primary-400'
+                      : 'text-gray-200 hover:bg-gray-800'
+                      }`}
                   >
                     {item.label}
                   </a>
