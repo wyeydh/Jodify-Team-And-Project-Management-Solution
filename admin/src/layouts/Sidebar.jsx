@@ -2,9 +2,10 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   LayoutDashboard, Users, Building2, UsersRound, FolderKanban, ListTodo,
-  CalendarCheck, CalendarOff, Activity, ClipboardList, UserCircle, X, Zap,
+  CalendarCheck, CalendarOff, Activity, ClipboardList, UserCircle, X,
   BarChart3, LogOut
 } from 'lucide-react';
+import { BRAND_LOGO, BRAND_NAME } from '../constants/brand';
 
 const adminLinks = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', end: true },
@@ -55,14 +56,12 @@ export default function Sidebar({ open, onClose }) {
     >
       {/* Logo */}
       <div className="flex items-center justify-between h-16 px-6 border-b border-gray-200 dark:border-gray-800">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center">
-            <Zap className="w-5 h-5 text-white" />
-          </div>
-          <span className="text-xl font-bold bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">
+        <div className="flex items-center gap-2.5">
+          <img src={BRAND_LOGO} alt={BRAND_NAME} className="w-8 h-8 rounded-lg shadow-sm" />
+          <span className="text-xl font-bold text-primary-600 dark:bg-gradient-to-r dark:from-white dark:via-primary-300 dark:to-amber-300 dark:bg-clip-text dark:text-transparent">
             Jodify
           </span>
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary-500/15 text-primary-400 border border-primary-500/25">
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary-50 dark:bg-primary-500/15 text-primary-600 dark:text-primary-400 border border-primary-200 dark:border-primary-500/25">
             Admin
           </span>
         </div>

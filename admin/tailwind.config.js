@@ -21,6 +21,20 @@ export default {
           900: '#1e3a8a',
           950: '#172554',
         },
+        gold: {
+          100: '#fef3c7',
+          200: '#fde68a',
+          300: '#fcd34d',
+          400: '#fbbf24',
+          500: '#f59e0b',
+          600: '#d97706',
+        },
+      },
+      boxShadow: {
+        'glow-primary': '0 0 35px -5px rgba(37, 99, 235, 0.35)',
+        'glow-gold': '0 0 35px -5px rgba(252, 211, 77, 0.3)',
+        'card-hover': '0 20px 40px -15px rgba(0, 0, 0, 0.1), 0 0 25px -5px rgba(59, 130, 246, 0.15)',
+        'card-dark-hover': '0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 30px -5px rgba(59, 130, 246, 0.25)',
       },
       animation: {
         'slide-in': 'slideIn 0.3s ease-out',

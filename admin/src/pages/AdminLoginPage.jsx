@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Mail, Lock, Eye, EyeOff, Sparkles } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, Sparkles, Sun, Moon } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
+import { BRAND_LOGO, BRAND_NAME } from '../constants/brand';
 import ButtonLoader from '../components/ui/ButtonLoader';
 import GlobalLoader from '../components/ui/GlobalLoader';
 
@@ -14,6 +16,7 @@ export default function AdminLoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   const { user, login } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -62,9 +65,9 @@ export default function AdminLoginPage() {
         fullScreen={true}
       />
 
-      <div className="min-h-screen bg-gray-950 bg-hd-grid flex items-center justify-center p-4 relative overflow-hidden">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary-600/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="min-h-screen bg-slate-50 bg-hd-grid dark:bg-gray-950 dark:bg-none flex items-center justify-center p-4 relative overflow-hidden transition-colors">
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary-600/10 dark:bg-primary-600/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-amber-400/10 dark:bg-primary-600/20 rounded-full blur-3xl pointer-events-none" />
 
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -72,22 +75,35 @@ export default function AdminLoginPage() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="w-full max-w-md relative z-10"
         >
-          <div className="card p-8 sm:p-10 border border-white/[0.08]">
+          <div className="flex justify-end mb-4">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-xl bg-white dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-200 hover:border-primary-400 transition-colors shadow-xs"
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-primary-600" />}
+            </button>
+          </div>
+
+          <div className="card p-8 sm:p-10">
             <div className="text-center mb-8">
-              <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-primary-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-primary-600/30">
-                <ShieldCheck className="w-7 h-7 text-white" />
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-primary-500/10 text-primary-400 border border-primary-500/20 mb-3">
+              <img
+                src={BRAND_LOGO}
+                alt={BRAND_NAME}
+                className="w-14 h-14 mx-auto mb-4 rounded-2xl shadow-lg shadow-primary-600/30"
+              />
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-200 dark:border-primary-500/20 mb-3">
                 <Sparkles className="w-3.5 h-3.5" />
                 Company Admin Panel
               </span>
-              <h1 className="text-2xl font-bold text-white">Jodify Command Center</h1>
-              <p className="text-sm text-gray-400 mt-1">Authorized Administrators Only</p>
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Jodify Command Center</h1>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Authorized Administrators Only</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
                   Admin Email
                 </label>
                 <div className="relative">
@@ -104,7 +120,7 @@ export default function AdminLoginPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
                   Password
                 </label>
                 <div className="relative">
@@ -138,12 +154,12 @@ export default function AdminLoginPage() {
               </ButtonLoader>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-white/[0.08] flex items-center justify-between text-xs text-gray-400">
+            <div className="mt-6 pt-5 border-t border-gray-200 dark:border-white/[0.08] flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
               <span>Demo Admin: admin@jodify.com</span>
               <button
                 type="button"
                 onClick={fillDemoAdmin}
-                className="text-primary-400 hover:text-primary-300 font-semibold transition-colors"
+                className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-semibold transition-colors"
               >
                 Auto-fill
               </button>
