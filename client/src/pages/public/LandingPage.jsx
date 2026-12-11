@@ -33,9 +33,9 @@ export default function LandingPage() {
       category: 'Execution & Delivery',
       desc: 'Visual drag-and-drop workflow with four status stages (Pending, In Progress, Review, Completed), priority tagging, and threaded comments.',
       icon: FolderKanban,
-      iconBg: 'bg-blue-950/60 text-blue-400',
+      iconBg: 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400',
       glowBg: 'from-blue-500/20 via-amber-300/10',
-      accentText: 'text-primary-400',
+      accentText: 'text-primary-600 dark:text-primary-400',
       roles: ['Admin', 'Team Leader', 'Employee'],
       highlights: [
         'Drag-and-drop Kanban board across Pending, In Progress, Review & Completed',
@@ -50,9 +50,9 @@ export default function LandingPage() {
       category: 'Workforce Tracking',
       desc: 'Accurate punch-in and punch-out logging. Automatically calculates working hours, breaks, and maintains monthly employee audit trails.',
       icon: CalendarCheck,
-      iconBg: 'bg-amber-400/15 text-amber-300',
+      iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-400/15 dark:text-amber-300',
       glowBg: 'from-amber-400/20 via-blue-500/10',
-      accentText: 'text-amber-300',
+      accentText: 'text-amber-600 dark:text-amber-300',
       roles: ['Admin', 'Employee'],
       highlights: [
         'One-click daily Check-In and Check-Out directly from Employee Dashboard',
@@ -67,9 +67,9 @@ export default function LandingPage() {
       category: 'HR & Approvals',
       desc: 'Sick, casual, annual, maternity, or unpaid leave. Employees submit in seconds and managers approve or reject with instant notification alerts.',
       icon: CalendarOff,
-      iconBg: 'bg-blue-950/60 text-blue-400',
+      iconBg: 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400',
       glowBg: 'from-blue-500/20 via-amber-300/10',
-      accentText: 'text-blue-400',
+      accentText: 'text-blue-600 dark:text-blue-400',
       roles: ['Admin', 'Team Leader', 'Employee'],
       highlights: [
         'Supports Sick, Casual, Annual, Maternity, Paternity, and Unpaid leave',
@@ -84,9 +84,9 @@ export default function LandingPage() {
       category: 'Executive Insights',
       desc: 'Real-time Recharts visualizations showing monthly task velocity, project completion rates, attendance breakdowns, and team velocity.',
       icon: BarChart3,
-      iconBg: 'bg-emerald-950/60 text-emerald-400',
+      iconBg: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400',
       glowBg: 'from-emerald-500/20 via-cyan-500/10',
-      accentText: 'text-emerald-400',
+      accentText: 'text-emerald-600 dark:text-emerald-400',
       roles: ['Admin', 'Team Leader'],
       highlights: [
         'Task Velocity & Completion Trend gradient area charts powered by PostgreSQL',
@@ -101,9 +101,9 @@ export default function LandingPage() {
       category: 'Organization Hierarchy',
       desc: 'Model your real-world organizational hierarchy. Assign department heads, establish agile teams, and link developers to active projects.',
       icon: Users,
-      iconBg: 'bg-amber-950/60 text-amber-400',
+      iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400',
       glowBg: 'from-amber-500/20 via-orange-500/10',
-      accentText: 'text-amber-400',
+      accentText: 'text-amber-600 dark:text-amber-400',
       roles: ['Admin', 'Team Leader'],
       highlights: [
         'Create and manage Departments with designated Department Heads',
@@ -118,9 +118,9 @@ export default function LandingPage() {
       category: 'Enterprise Protection',
       desc: 'Hardened with bcrypt password hashing, stateless JWT authentication, and strict server-side authorization middleware on every endpoint.',
       icon: Shield,
-      iconBg: 'bg-rose-950/60 text-rose-400',
+      iconBg: 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400',
       glowBg: 'from-rose-500/20 via-pink-500/10',
-      accentText: 'text-rose-400',
+      accentText: 'text-rose-600 dark:text-rose-400',
       roles: ['Admin', 'Team Leader', 'Employee'],
       highlights: [
         'Stateless JWT authentication with configurable expiration and token checks',
@@ -186,7 +186,7 @@ export default function LandingPage() {
           <LandingNavbar />
 
       {/* 2. Hero Section with dynamic 3D Three.js WebGL Scene */}
-      <section id="home" className="relative overflow-hidden pt-28 pb-24 lg:pt-36 lg:pb-36">
+      <section id="home" className="relative overflow-hidden pt-20 pb-20 lg:pt-24 lg:pb-28">
         {/* Interactive 3D WebGL Three.js Particle and Geometry Scene */}
         <Hero3DScene />
 
@@ -209,15 +209,15 @@ export default function LandingPage() {
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-gray-900 dark:text-white max-w-5xl mx-auto leading-[1.12]">
             Smart Employee & Project Management for{' '}
             <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-primary-400 via-blue-300 to-amber-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary-600 to-blue-500 dark:from-primary-400 dark:via-blue-300 dark:to-amber-300 bg-clip-text text-transparent">
                 High-Growth Teams
               </span>
-              <span className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-primary-500 to-amber-300 rounded-full opacity-70"></span>
+              <span className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-primary-600 to-blue-500 dark:from-primary-500 dark:to-amber-300 rounded-full opacity-70"></span>
             </span>
           </h1>
 
           {/* Subtitle */}
-          <p className="mt-7 text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="mt-7 text-lg sm:text-xl text-gray-700 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Eliminate operational silos across your software enterprise. Jodify unites project tracking, interactive drag-and-drop Kanban boards, 1-click attendance, and leave workflows into one intuitive workspace.
           </p>
 
@@ -410,41 +410,41 @@ export default function LandingPage() {
       </section>
 
       {/* 6. Security Bar */}
-      <section id="security" className="py-20 bg-gray-900 text-white relative overflow-hidden">
+      <section id="security" className="py-20 bg-white dark:bg-gray-900 text-gray-900 dark:text-white border-y border-gray-200 dark:border-gray-800 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <Card3DTilt maxTilt={15} scale={1.03} depth={20} className="h-full">
-              <div className="flex items-start gap-5 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 h-full">
-                <div className="w-14 h-14 rounded-2xl bg-primary-600/30 border border-primary-500/40 flex items-center justify-center flex-shrink-0 text-primary-400 shadow-lg shadow-primary-500/20">
+              <div className="flex items-start gap-5 p-6 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:bg-gray-100/80 dark:hover:bg-white/10 transition-all duration-300 h-full">
+                <div className="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-600/30 border border-primary-200 dark:border-primary-500/40 flex items-center justify-center flex-shrink-0 text-primary-600 dark:text-primary-400 shadow-sm dark:shadow-lg dark:shadow-primary-500/20">
                   <Lock className="w-7 h-7" />
                 </div>
                 <div>
-                  <h5 className="font-bold text-lg text-white">Bcrypt 12-Round Hashing</h5>
-                  <p className="text-gray-400 text-sm mt-1.5 leading-relaxed">Passwords never touch storage unhashed. Cryptographically irreversible encryption.</p>
+                  <h5 className="font-bold text-lg text-gray-900 dark:text-white">Bcrypt 12-Round Hashing</h5>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Passwords never touch storage unhashed. Cryptographically irreversible encryption.</p>
                 </div>
               </div>
             </Card3DTilt>
 
             <Card3DTilt maxTilt={15} scale={1.03} depth={20} className="h-full">
-              <div className="flex items-start gap-5 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 h-full">
-                <div className="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center flex-shrink-0 text-amber-300 shadow-lg shadow-amber-400/15">
+              <div className="flex items-start gap-5 p-6 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:bg-gray-100/80 dark:hover:bg-white/10 transition-all duration-300 h-full">
+                <div className="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-400/15 border border-amber-200 dark:border-amber-300/30 flex items-center justify-center flex-shrink-0 text-amber-600 dark:text-amber-300 shadow-sm dark:shadow-lg dark:shadow-amber-400/15">
                   <Shield className="w-7 h-7" />
                 </div>
                 <div>
-                  <h5 className="font-bold text-lg text-white">Cryptographic JWT Tokens</h5>
-                  <p className="text-gray-400 text-sm mt-1.5 leading-relaxed">Stateless, signed authentication tokens strictly verified against user roles on each request.</p>
+                  <h5 className="font-bold text-lg text-gray-900 dark:text-white">Cryptographic JWT Tokens</h5>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Stateless, signed authentication tokens strictly verified against user roles on each request.</p>
                 </div>
               </div>
             </Card3DTilt>
 
             <Card3DTilt maxTilt={15} scale={1.03} depth={20} className="h-full">
-              <div className="flex items-start gap-5 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 h-full">
-                <div className="w-14 h-14 rounded-2xl bg-primary-600/25 border border-primary-500/40 flex items-center justify-center flex-shrink-0 text-primary-300 shadow-lg shadow-primary-500/20">
+              <div className="flex items-start gap-5 p-6 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:bg-gray-100/80 dark:hover:bg-white/10 transition-all duration-300 h-full">
+                <div className="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-600/25 border border-primary-200 dark:border-primary-500/40 flex items-center justify-center flex-shrink-0 text-primary-600 dark:text-primary-300 shadow-sm dark:shadow-lg dark:shadow-primary-500/20">
                   <Layers className="w-7 h-7" />
                 </div>
                 <div>
-                  <h5 className="font-bold text-lg text-white">Full Audit Activity Logs</h5>
-                  <p className="text-gray-400 text-sm mt-1.5 leading-relaxed">Every sensitive update, creation and deletion is timestamped and tracked by IP.</p>
+                  <h5 className="font-bold text-lg text-gray-900 dark:text-white">Full Audit Activity Logs</h5>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Every sensitive update, creation and deletion is timestamped and tracked by IP.</p>
                 </div>
               </div>
             </Card3DTilt>
@@ -567,7 +567,7 @@ export default function LandingPage() {
                     className={`mt-8 w-full py-3 rounded-xl font-semibold text-sm text-center inline-flex items-center justify-center gap-2 transition-all duration-300 ${
                       plan.popular
                         ? 'btn-primary shadow-lg shadow-blue-600/30'
-                        : 'bg-gray-800/90 hover:bg-[#2563EB] text-gray-100 border border-gray-700 hover:border-[#2563EB]'
+                        : 'bg-gray-100 text-gray-900 border border-gray-200 hover:bg-[#2563EB] hover:text-white hover:border-[#2563EB] dark:bg-gray-800/90 dark:text-gray-100 dark:border-gray-700'
                     }`}
                   >
                     <span>Get Started</span>
@@ -608,10 +608,10 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {[
-              { icon: Building2, value: '3 Portals', label: 'Admin, Team Lead & Employee', color: 'text-blue-400 bg-blue-500/15' },
-              { icon: TrendingUp, value: '99.9%', label: 'Workspace Uptime SLA', color: 'text-emerald-400 bg-emerald-500/15' },
-              { icon: Shield, value: 'RBAC + JWT', label: 'Enterprise Role Security', color: 'text-amber-300 bg-amber-400/15' },
-              { icon: Award, value: 'Real-Time', label: 'PostgreSQL Live Sync', color: 'text-blue-400 bg-blue-500/15' },
+              { icon: Building2, value: '3 Portals', label: 'Admin, Team Lead & Employee', color: 'text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-500/15' },
+              { icon: TrendingUp, value: '99.9%', label: 'Workspace Uptime SLA', color: 'text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-500/15' },
+              { icon: Shield, value: 'RBAC + JWT', label: 'Enterprise Role Security', color: 'text-amber-600 bg-amber-50 dark:text-amber-300 dark:bg-amber-400/15' },
+              { icon: Award, value: 'Real-Time', label: 'PostgreSQL Live Sync', color: 'text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-500/15' },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -655,7 +655,7 @@ export default function LandingPage() {
                 const Icon = info.icon;
                 return (
                   <div key={info.title} className="card-hoverable p-5 group flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-xl bg-primary-500/15 text-primary-400 border border-primary-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#2563EB] group-hover:text-white transition-all duration-300">
+                    <div className="w-11 h-11 rounded-xl bg-primary-50 dark:bg-primary-500/15 text-primary-600 dark:text-primary-400 border border-primary-200 dark:border-primary-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#2563EB] group-hover:text-white transition-all duration-300">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
@@ -775,36 +775,36 @@ export default function LandingPage() {
                     <Icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary-400">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
                       {selectedFeature.category}
                     </span>
-                    <p className="text-sm text-gray-300 mt-1 leading-relaxed">
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
                       {selectedFeature.desc}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-gray-800">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+                <div className="pt-2 border-t border-gray-200 dark:border-gray-800">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
                     Key Capabilities
                   </h4>
                   <ul className="space-y-2.5">
                     {selectedFeature.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-gray-200">
-                        <CheckCircle2 className="w-4 h-4 text-primary-400 shrink-0 mt-0.5" />
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-200">
+                        <CheckCircle2 className="w-4 h-4 text-primary-600 dark:text-primary-400 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-2 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-2 border-t border-gray-200 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs text-gray-400">Available for:</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">Available for:</span>
                     {selectedFeature.roles.map((r) => (
                       <span
                         key={r}
-                        className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-primary-500/15 text-primary-300 border border-primary-500/25"
+                        className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-primary-50 dark:bg-primary-500/15 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-500/25"
                       >
                         {r}
                       </span>
@@ -832,34 +832,34 @@ export default function LandingPage() {
         >
           {selectedPlan && (
             <div className="space-y-5">
-              <div className="flex items-baseline justify-between p-4 rounded-xl bg-gray-800/60 border border-gray-700/60">
+              <div className="flex items-baseline justify-between p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700/60">
                 <div>
-                  <p className="text-sm font-semibold text-white">{selectedPlan.name} Plan</p>
-                  <p className="text-xs text-gray-400 mt-0.5">{selectedPlan.billingNote}</p>
+                  <p className="text-sm font-semibold text-gray-900 dark:text-white">{selectedPlan.name} Plan</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{selectedPlan.billingNote}</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-3xl font-black text-white">{selectedPlan.price}</span>
+                  <span className="text-3xl font-black text-gray-900 dark:text-white">{selectedPlan.price}</span>
                   {selectedPlan.price !== 'Custom' && (
-                    <span className="text-xs text-gray-400 ml-1">/user/mo</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 ml-1">/user/mo</span>
                   )}
                 </div>
               </div>
 
-              <p className="text-sm text-gray-300">{selectedPlan.desc}</p>
+              <p className="text-sm text-gray-600 dark:text-gray-300">{selectedPlan.desc}</p>
 
               <div className="space-y-2.5">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                   Included in {selectedPlan.name}
                 </h4>
                 {[...selectedPlan.features, ...(selectedPlan.details || [])].map((item) => (
-                  <div key={item} className="flex items-center gap-2.5 text-sm text-gray-200">
+                  <div key={item} className="flex items-center gap-2.5 text-sm text-gray-700 dark:text-gray-200">
                     <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-gray-800 flex justify-end gap-3">
+              <div className="pt-3 border-t border-gray-200 dark:border-gray-800 flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setSelectedPlan(null)}

@@ -245,8 +245,7 @@ export default function Hero3DScene() {
   return (
     <div
       ref={mountRef}
-      className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden"
-      style={{ opacity: 0.85 }}
+      className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden opacity-[0.14] dark:opacity-85 transition-opacity duration-300"
     />
   );
 }

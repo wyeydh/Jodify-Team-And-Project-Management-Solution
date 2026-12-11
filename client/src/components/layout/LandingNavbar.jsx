@@ -167,7 +167,7 @@ export default function LandingNavbar() {
               className="w-10 h-10 rounded-xl shadow-lg shadow-primary-500/25 group-hover:scale-105 group-hover:shadow-primary-500/40 transition-all duration-300"
             />
             <div className="flex flex-col">
-              <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-primary-600 via-primary-500 to-amber-500 dark:from-white dark:via-primary-300 dark:to-amber-300 bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
+              <span className="text-2xl font-black tracking-tight text-primary-600 dark:bg-gradient-to-r dark:from-white dark:via-primary-300 dark:to-amber-300 dark:bg-clip-text dark:text-transparent group-hover:opacity-90 transition-opacity">
                 JODIFY
               </span>
               <span className="text-[10px] text-gray-500 dark:text-gray-400 font-semibold tracking-widest uppercase -mt-1">
