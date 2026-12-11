@@ -5,7 +5,8 @@ import { useAuth } from '../../context/AuthContext';
 import { authService } from '../../services/api';
 import ButtonLoader from '../../components/ui/ButtonLoader';
 import GlobalLoader from '../../components/ui/GlobalLoader';
-import { Zap, Mail, Lock, User, Briefcase, Phone, Eye, EyeOff, ArrowLeft, Sparkles, ShieldAlert, UserPlus } from 'lucide-react';
+import { Mail, Lock, User, Briefcase, Phone, Eye, EyeOff, ArrowLeft, Sparkles, ShieldAlert, UserPlus } from 'lucide-react';
+import { BRAND_LOGO, BRAND_NAME } from '../../constants/brand';
 import toast from 'react-hot-toast';
 
 export default function RegisterPage() {
@@ -101,9 +102,11 @@ export default function RegisterPage() {
         >
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary-600 to-indigo-600 rounded-2xl mb-4 shadow-xl shadow-primary-500/30 hover:scale-105 hover:rotate-3 transition-all duration-300">
-              <Zap className="w-8 h-8 text-white" />
-            </div>
+            <img
+              src={BRAND_LOGO}
+              alt={BRAND_NAME}
+              className="inline-block w-16 h-16 rounded-2xl mb-4 shadow-xl shadow-primary-500/30 hover:scale-105 hover:rotate-3 transition-all duration-300"
+            />
             <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">
               Create Your Jodify Account
             </h1>

@@ -34,7 +34,7 @@ export default function LandingPage() {
       desc: 'Visual drag-and-drop workflow with four status stages (Pending, In Progress, Review, Completed), priority tagging, and threaded comments.',
       icon: FolderKanban,
       iconBg: 'bg-blue-950/60 text-blue-400',
-      glowBg: 'from-blue-500/20 via-indigo-500/10',
+      glowBg: 'from-blue-500/20 via-amber-300/10',
       accentText: 'text-primary-400',
       roles: ['Admin', 'Team Leader', 'Employee'],
       highlights: [
@@ -50,9 +50,9 @@ export default function LandingPage() {
       category: 'Workforce Tracking',
       desc: 'Accurate punch-in and punch-out logging. Automatically calculates working hours, breaks, and maintains monthly employee audit trails.',
       icon: CalendarCheck,
-      iconBg: 'bg-indigo-950/60 text-indigo-400',
-      glowBg: 'from-indigo-500/20 via-blue-500/10',
-      accentText: 'text-indigo-400',
+      iconBg: 'bg-amber-400/15 text-amber-300',
+      glowBg: 'from-amber-400/20 via-blue-500/10',
+      accentText: 'text-amber-300',
       roles: ['Admin', 'Employee'],
       highlights: [
         'One-click daily Check-In and Check-Out directly from Employee Dashboard',
@@ -67,9 +67,9 @@ export default function LandingPage() {
       category: 'HR & Approvals',
       desc: 'Sick, casual, annual, maternity, or unpaid leave. Employees submit in seconds and managers approve or reject with instant notification alerts.',
       icon: CalendarOff,
-      iconBg: 'bg-purple-950/60 text-purple-400',
-      glowBg: 'from-purple-500/20 via-indigo-500/10',
-      accentText: 'text-purple-400',
+      iconBg: 'bg-blue-950/60 text-blue-400',
+      glowBg: 'from-blue-500/20 via-amber-300/10',
+      accentText: 'text-blue-400',
       roles: ['Admin', 'Team Leader', 'Employee'],
       highlights: [
         'Supports Sick, Casual, Annual, Maternity, Paternity, and Unpaid leave',
@@ -191,9 +191,9 @@ export default function LandingPage() {
         <Hero3DScene />
 
         {/* Ambient Gradient Glow Orbs */}
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-tr from-primary-500/20 via-indigo-500/15 to-purple-500/20 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse-slow" />
-        <div className="absolute top-1/3 -left-32 w-80 h-80 bg-blue-400/15 rounded-full blur-[90px] pointer-events-none -z-10 animate-float" />
-        <div className="absolute top-1/2 -right-32 w-80 h-80 bg-indigo-500/15 rounded-full blur-[90px] pointer-events-none -z-10 animate-float-reverse" />
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-tr from-primary-600/20 via-blue-500/15 to-amber-300/15 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse-slow" />
+        <div className="absolute top-1/3 -left-32 w-80 h-80 bg-blue-500/15 rounded-full blur-[90px] pointer-events-none -z-10 animate-float" />
+        <div className="absolute top-1/2 -right-32 w-80 h-80 bg-amber-300/10 rounded-full blur-[90px] pointer-events-none -z-10 animate-float-reverse" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           {/* Animated Badge with pulsing dot */}
@@ -209,10 +209,10 @@ export default function LandingPage() {
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-gray-900 dark:text-white max-w-5xl mx-auto leading-[1.12]">
             Smart Employee & Project Management for{' '}
             <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-primary-600 via-indigo-600 to-primary-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary-400 via-blue-300 to-amber-300 bg-clip-text text-transparent">
                 High-Growth Teams
               </span>
-              <span className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-primary-500 to-indigo-500 rounded-full opacity-60"></span>
+              <span className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-primary-500 to-amber-300 rounded-full opacity-70"></span>
             </span>
           </h1>
 
@@ -225,7 +225,7 @@ export default function LandingPage() {
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/register"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-700 hover:to-indigo-700 text-white font-bold text-base shadow-xl shadow-primary-600/30 hover:shadow-2xl hover:shadow-primary-600/50 hover:-translate-y-1 active:translate-y-0 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 group"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-500 hover:to-primary-600 text-white font-bold text-base shadow-xl shadow-primary-600/30 hover:shadow-2xl hover:shadow-primary-600/50 hover:-translate-y-1 active:translate-y-0 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 group"
             >
               Start Free Today{' '}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -427,7 +427,7 @@ export default function LandingPage() {
 
             <Card3DTilt maxTilt={15} scale={1.03} depth={20} className="h-full">
               <div className="flex items-start gap-5 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 h-full">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center flex-shrink-0 text-indigo-400 shadow-lg shadow-indigo-500/20">
+                <div className="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center flex-shrink-0 text-amber-300 shadow-lg shadow-amber-400/15">
                   <Shield className="w-7 h-7" />
                 </div>
                 <div>
@@ -439,7 +439,7 @@ export default function LandingPage() {
 
             <Card3DTilt maxTilt={15} scale={1.03} depth={20} className="h-full">
               <div className="flex items-start gap-5 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 h-full">
-                <div className="w-14 h-14 rounded-2xl bg-purple-600/30 border border-purple-500/40 flex items-center justify-center flex-shrink-0 text-purple-400 shadow-lg shadow-purple-500/20">
+                <div className="w-14 h-14 rounded-2xl bg-primary-600/25 border border-primary-500/40 flex items-center justify-center flex-shrink-0 text-primary-300 shadow-lg shadow-primary-500/20">
                   <Layers className="w-7 h-7" />
                 </div>
                 <div>
@@ -535,7 +535,7 @@ export default function LandingPage() {
                     plan.popular ? 'border-[#2563EB]/70 ring-1 ring-[#2563EB]/40' : ''
                   }`}
                 >
-                  <div className="absolute -top-12 -right-12 w-36 h-36 bg-gradient-to-br from-blue-500/20 via-indigo-500/10 to-transparent rounded-full blur-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="absolute -top-12 -right-12 w-36 h-36 bg-gradient-to-br from-blue-500/20 via-amber-300/10 to-transparent rounded-full blur-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="text-xl font-bold text-white group-hover:text-primary-400 transition-colors">
@@ -584,7 +584,7 @@ export default function LandingPage() {
       <section id="about" className="py-24 bg-gray-900/40 border-t border-gray-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="inline-block px-3.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-bold uppercase tracking-wider mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-300/25 text-xs font-bold uppercase tracking-wider mb-3">
               About JODIFY
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
@@ -610,8 +610,8 @@ export default function LandingPage() {
             {[
               { icon: Building2, value: '3 Portals', label: 'Admin, Team Lead & Employee', color: 'text-blue-400 bg-blue-500/15' },
               { icon: TrendingUp, value: '99.9%', label: 'Workspace Uptime SLA', color: 'text-emerald-400 bg-emerald-500/15' },
-              { icon: Shield, value: 'RBAC + JWT', label: 'Enterprise Role Security', color: 'text-indigo-400 bg-indigo-500/15' },
-              { icon: Award, value: 'Real-Time', label: 'PostgreSQL Live Sync', color: 'text-purple-400 bg-purple-500/15' },
+              { icon: Shield, value: 'RBAC + JWT', label: 'Enterprise Role Security', color: 'text-amber-300 bg-amber-400/15' },
+              { icon: Award, value: 'Real-Time', label: 'PostgreSQL Live Sync', color: 'text-blue-400 bg-blue-500/15' },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -723,7 +723,7 @@ export default function LandingPage() {
       {/* 7. Call To Action Banner with Shadow Glow */}
       <section id="cta" className="py-24 relative">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-br from-primary-600 via-primary-700 to-indigo-800 p-10 sm:p-16 text-center text-white shadow-2xl shadow-primary-700/40 hover:shadow-primary-700/60 transition-all duration-500 relative overflow-hidden">
+          <div className="rounded-3xl bg-gradient-to-br from-primary-600 via-primary-700 to-blue-900 p-10 sm:p-16 text-center text-white shadow-2xl shadow-primary-700/40 hover:shadow-primary-700/60 transition-all duration-500 relative overflow-hidden border border-amber-300/20">
             {/* Ambient inner particle glow */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 

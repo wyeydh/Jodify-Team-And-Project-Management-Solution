@@ -2,9 +2,10 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import {
   LayoutDashboard, UsersRound, FolderKanban, ListTodo,
-  CalendarCheck, CalendarOff, UserCircle, X, Zap,
+  CalendarCheck, CalendarOff, UserCircle, X,
   BarChart3, LogOut
 } from 'lucide-react';
+import { BRAND_LOGO, BRAND_NAME } from '../../constants/brand';
 
 const tlLinks = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', end: true },
@@ -39,11 +40,9 @@ export default function Sidebar({ open, onClose }) {
     >
       {/* Logo */}
       <div className="flex items-center justify-between h-16 px-6 border-b border-gray-200 dark:border-gray-800">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center">
-            <Zap className="w-5 h-5 text-white" />
-          </div>
-          <span className="text-xl font-bold bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">
+        <div className="flex items-center gap-2.5">
+          <img src={BRAND_LOGO} alt={BRAND_NAME} className="w-8 h-8 rounded-lg shadow-sm" />
+          <span className="text-xl font-bold bg-gradient-to-r from-primary-500 via-primary-300 to-amber-300 bg-clip-text text-transparent">
             Jodify
           </span>
         </div>

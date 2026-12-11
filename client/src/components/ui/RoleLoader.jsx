@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Zap, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
+import { BRAND_LOGO, BRAND_NAME } from '../../constants/brand';
 
 /**
  * RoleLoader.jsx
@@ -60,16 +61,18 @@ export default function RoleLoader({ role = 'workspace', title = 'Loading Dashbo
         <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary-500/20 via-indigo-500/20 to-transparent blur-lg animate-pulse" />
         <div className="absolute inset-0 rounded-full border-4 border-gray-200 dark:border-gray-800" />
         <div
-          className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary-500 border-r-indigo-500 animate-spin"
+          className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary-500 border-r-amber-300 animate-spin"
           style={{ animationDuration: '1.1s' }}
         />
         <div
-          className="absolute inset-2 rounded-full border-2 border-transparent border-b-cyan-400 border-l-primary-400 animate-spin"
+          className="absolute inset-2 rounded-full border-2 border-transparent border-b-amber-300 border-l-primary-400 animate-spin"
           style={{ animationDuration: '1.6s', animationDirection: 'reverse' }}
         />
-        <div className="relative z-10 w-9 h-9 rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-600 flex items-center justify-center shadow-md shadow-primary-500/30">
-          <Zap className="w-4 h-4 text-white" />
-        </div>
+        <img
+          src={BRAND_LOGO}
+          alt={BRAND_NAME}
+          className="relative z-10 w-9 h-9 rounded-xl shadow-md shadow-primary-500/30"
+        />
       </div>
 
       {/* Role Badge & Title */}

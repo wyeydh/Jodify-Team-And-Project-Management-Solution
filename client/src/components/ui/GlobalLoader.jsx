@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Zap, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
+import { BRAND_LOGO, BRAND_NAME } from '../../constants/brand';
 
 export default function GlobalLoader({
   show = true,
@@ -69,27 +70,29 @@ export default function GlobalLoader({
 
         {/* Primary High-Speed Spinning Gradient Ring */}
         <div
-          className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary-600 border-r-indigo-600 animate-spin"
+          className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary-600 border-r-amber-300 animate-spin"
           style={{ animationDuration: '0.9s' }}
         />
 
         {/* Counter-Rotating Inner Ring */}
         <div
-          className="absolute inset-2.5 rounded-full border-2 border-transparent border-b-primary-400 border-l-indigo-400 animate-spin"
+          className="absolute inset-2.5 rounded-full border-2 border-transparent border-b-amber-300 border-l-primary-400 animate-spin"
           style={{ animationDuration: '1.4s', animationDirection: 'reverse' }}
         />
 
         {/* Center JODIFY Brand Badge */}
-        <div className="relative z-10 w-11 h-11 rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-primary-500/35">
-          <Zap className="w-5 h-5 text-white drop-shadow" />
-        </div>
+        <img
+          src={BRAND_LOGO}
+          alt={BRAND_NAME}
+          className="relative z-10 w-11 h-11 rounded-xl shadow-lg shadow-primary-500/35"
+        />
       </div>
 
       {/* 2. Brand Name & Message */}
       <div className="mt-6 flex flex-col items-center max-w-sm w-full">
         <div className="flex items-center gap-1.5">
-          <span className="text-xl font-black bg-gradient-to-r from-primary-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent tracking-tight">
-            JODIFY
+          <span className="text-xl font-black bg-gradient-to-r from-white via-primary-300 to-amber-300 bg-clip-text text-transparent tracking-tight">
+            {BRAND_NAME}
           </span>
           <span className="inline-flex gap-1 items-center ml-1">
             <span className="w-1.5 h-1.5 rounded-full bg-primary-500 animate-bounce" style={{ animationDelay: '0ms' }} />

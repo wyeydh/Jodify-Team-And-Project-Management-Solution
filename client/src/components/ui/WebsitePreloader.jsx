@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Zap, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Sparkles, CheckCircle2 } from 'lucide-react';
+import { BRAND_LOGO, BRAND_NAME } from '../../constants/brand';
 
 export default function WebsitePreloader({ onComplete }) {
   const [progress, setProgress] = useState(0);
@@ -67,26 +68,28 @@ export default function WebsitePreloader({ onComplete }) {
 
             {/* Primary Spinning Gradient Ring */}
             <div
-              className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary-500 border-r-indigo-500 animate-spin"
+              className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary-500 border-r-amber-300 animate-spin"
               style={{ animationDuration: '0.85s' }}
             />
 
             {/* Counter-Rotating Inner Ring */}
             <div
-              className="absolute inset-3 rounded-full border-2 border-transparent border-b-cyan-400 border-l-primary-400 animate-spin"
+              className="absolute inset-3 rounded-full border-2 border-transparent border-b-amber-300 border-l-primary-400 animate-spin"
               style={{ animationDuration: '1.3s', animationDirection: 'reverse' }}
             />
 
-            {/* Center Glowing JODIFY Zap Badge */}
-            <div className="relative z-10 w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary-600 via-primary-500 to-indigo-600 flex items-center justify-center shadow-xl shadow-primary-500/40">
-              <Zap className="w-6 h-6 text-white drop-shadow-md" />
-            </div>
+            {/* Center JODIFY Logo Badge */}
+            <img
+              src={BRAND_LOGO}
+              alt={BRAND_NAME}
+              className="relative z-10 w-12 h-12 rounded-2xl shadow-xl shadow-primary-500/40"
+            />
           </div>
 
           {/* Brand Title */}
           <div className="text-center mb-7">
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight bg-gradient-to-r from-white via-primary-200 to-indigo-300 bg-clip-text text-transparent">
-              JODIFY
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight bg-gradient-to-r from-white via-primary-300 to-amber-300 bg-clip-text text-transparent">
+              {BRAND_NAME}
             </h1>
             <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400 mt-1 flex items-center justify-center gap-1.5">
               <Sparkles className="w-3 h-3 text-primary-400" />

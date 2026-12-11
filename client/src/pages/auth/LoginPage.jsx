@@ -2,9 +2,10 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-  Zap, Mail, Lock, Eye, EyeOff, ArrowLeft, Sparkles, LogIn,
+  Mail, Lock, Eye, EyeOff, ArrowLeft, Sparkles, LogIn,
   ShieldCheck, FolderKanban, TrendingUp, CheckCircle2
 } from 'lucide-react';
+import { BRAND_LOGO, BRAND_NAME } from '../../constants/brand';
 import { useMsal } from '@azure/msal-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
@@ -246,9 +247,11 @@ const LoginPage = () => {
         <div className="hidden lg:flex lg:w-[50%] relative p-12 xl:p-16 flex-col justify-between border-r border-white/[0.06] bg-gradient-to-br from-gray-950 via-slate-900/90 to-primary-950/50">
           <div className="flex items-center justify-between">
             <Link to="/" className="inline-flex items-center gap-3 group">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-primary-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-primary-600/30 group-hover:scale-105 transition-transform">
-                <Zap className="w-6 h-6 text-white" />
-              </div>
+              <img
+                src={BRAND_LOGO}
+                alt={BRAND_NAME}
+                className="w-11 h-11 rounded-2xl shadow-lg shadow-primary-600/30 group-hover:scale-105 transition-transform"
+              />
               <div>
                 <span className="text-2xl font-black tracking-tight text-white">JODIFY</span>
                 <span className="block text-[10px] font-semibold uppercase tracking-widest text-primary-400 -mt-0.5">
@@ -361,10 +364,8 @@ const LoginPage = () => {
                 <ArrowLeft className="w-4 h-4" /> Back to Jodify Home
               </Link>
               <div className="flex lg:hidden items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-600 flex items-center justify-center">
-                  <Zap className="w-4 h-4 text-white" />
-                </div>
-                <span className="text-lg font-black text-white">JODIFY</span>
+                <img src={BRAND_LOGO} alt={BRAND_NAME} className="w-8 h-8 rounded-xl" />
+                <span className="text-lg font-black text-white">{BRAND_NAME}</span>
               </div>
             </div>
 

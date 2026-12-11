@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Zap, ArrowRight, Menu, X, ChevronDown, ChevronRight,
+  ArrowRight, Menu, X, ChevronDown, ChevronRight,
   FolderKanban, ListTodo, Users, LayoutGrid
 } from 'lucide-react';
+import { BRAND_LOGO, BRAND_NAME } from '../../constants/brand';
 
 const SOLUTIONS_ITEMS = [
   {
@@ -158,12 +159,13 @@ export default function LandingNavbar() {
             onClick={(e) => handleNavClick(e, '#home', '#home')}
             className="flex items-center gap-3 group shrink-0"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 via-primary-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-primary-500/25 group-hover:scale-105 group-hover:shadow-primary-500/40 transition-all duration-300">
-              {/* <Zap className="w-5 h-5 text-white" /> */}
-              <img src="jodify-logo.svg" />
-            </div>
+            <img
+              src={BRAND_LOGO}
+              alt={BRAND_NAME}
+              className="w-10 h-10 rounded-xl shadow-lg shadow-primary-500/25 group-hover:scale-105 group-hover:shadow-primary-500/40 transition-all duration-300"
+            />
             <div className="flex flex-col">
-              <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-primary-500 via-indigo-400 to-primary-400 bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
+              <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-white via-primary-300 to-amber-300 bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
                 JODIFY
               </span>
               <span className="text-[10px] text-gray-400 font-semibold tracking-widest uppercase -mt-1">
@@ -203,7 +205,7 @@ export default function LandingNavbar() {
                         <motion.span
                           layoutId="landingNavUnderline"
                           transition={{ type: 'spring', stiffness: 520, damping: 36 }}
-                          className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-primary-400 to-indigo-400"
+                          className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-primary-500 to-amber-300"
                         />
                       )}
                     </button>
