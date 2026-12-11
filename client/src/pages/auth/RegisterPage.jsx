@@ -2,15 +2,17 @@ import { useState, useEffect } from 'react';
 import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import { authService } from '../../services/api';
 import ButtonLoader from '../../components/ui/ButtonLoader';
 import GlobalLoader from '../../components/ui/GlobalLoader';
-import { Mail, Lock, User, Briefcase, Phone, Eye, EyeOff, ArrowLeft, Sparkles, ShieldAlert, UserPlus } from 'lucide-react';
+import { Mail, Lock, User, Briefcase, Phone, Eye, EyeOff, ArrowLeft, Sparkles, ShieldAlert, UserPlus, Sun, Moon } from 'lucide-react';
 import { BRAND_LOGO, BRAND_NAME } from '../../constants/brand';
 import toast from 'react-hot-toast';
 
 export default function RegisterPage() {
   const { user, register } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -72,10 +74,10 @@ export default function RegisterPage() {
         fullScreen={true}
       />
 
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-primary-950 to-indigo-950 p-4 sm:p-6 lg:p-8 relative overflow-hidden animate-fade-in">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 bg-hd-grid dark:bg-gray-950 dark:bg-none p-4 sm:p-6 lg:p-8 relative overflow-hidden animate-fade-in">
         {/* Background ambient glowing orbs */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-primary-500/15 rounded-full blur-[100px] pointer-events-none animate-float" />
-      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-indigo-500/15 rounded-full blur-[100px] pointer-events-none animate-float-reverse" />
+      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-primary-500/10 dark:bg-primary-500/15 rounded-full blur-[100px] pointer-events-none animate-float" />
+      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-amber-400/10 dark:bg-primary-500/15 rounded-full blur-[100px] pointer-events-none animate-float-reverse" />
 
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -83,14 +85,22 @@ export default function RegisterPage() {
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-xl relative z-10"
       >
-        {/* Back Link with hover transition */}
-        <div className="mb-6">
+        {/* Back Link & Theme Toggle */}
+        <div className="mb-6 flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-200 hover:text-white transition-colors duration-200"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-primary-600 dark:text-primary-200 dark:hover:text-white transition-colors duration-200"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Jodify Home
           </Link>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="p-2 rounded-xl bg-white dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-200 hover:border-primary-400 transition-colors shadow-sm"
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-primary-600" />}
+          </button>
         </div>
 
         {/* Clean, Stable Authentication Card */}
@@ -98,7 +108,7 @@ export default function RegisterPage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.08 }}
-          className="bg-gray-900/95 rounded-3xl shadow-2xl border border-gray-800 p-8 sm:p-10 backdrop-blur-2xl transition-all duration-300"
+          className="bg-white dark:bg-gray-900/95 rounded-3xl shadow-xl dark:shadow-2xl border border-gray-200 dark:border-gray-800 p-8 sm:p-10 backdrop-blur-2xl transition-all duration-300"
         >
           {/* Header */}
           <div className="text-center mb-8">
@@ -215,9 +225,9 @@ export default function RegisterPage() {
                 <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-1.5">
                   Account Type
                 </label>
-                <div className="input-field text-sm flex items-center justify-between bg-gray-800/60 text-gray-300 cursor-default">
+                <div className="input-field text-sm flex items-center justify-between bg-gray-50 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 cursor-default">
                   <span>Employee Account</span>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/25">
                     Standard
                   </span>
                 </div>
@@ -273,10 +283,10 @@ export default function RegisterPage() {
           )}
 
           {/* Footer switch to login */}
-          <div className="mt-8 pt-5 border-t border-gray-100 dark:border-gray-800 text-center">
-            <p className="text-sm font-medium text-gray-400">
+          <div className="mt-8 pt-5 border-t border-gray-200 dark:border-gray-800 text-center">
+            <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
               Already have an account?{' '}
-              <Link to="/login" className="font-bold text-primary-400 hover:text-primary-300 transition-colors">
+              <Link to="/login" className="font-bold text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 transition-colors">
                 Sign In here
               </Link>
             </p>

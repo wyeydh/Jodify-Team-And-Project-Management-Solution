@@ -77,7 +77,7 @@ export default function RoleLoader({ role = 'workspace', title = 'Loading Dashbo
 
       {/* Role Badge & Title */}
       <div className="text-center space-y-1.5 mb-5 max-w-sm">
-        <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300 border border-primary-300/40 dark:border-primary-800/60 shadow-xs">
+        <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-800/60 shadow-xs">
           {current.badge}
         </span>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white pt-1">

@@ -52,7 +52,7 @@ export default function WebsitePreloader({ onComplete }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.45, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-gray-950 text-white select-none overflow-hidden"
+          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-slate-50 text-gray-900 dark:bg-gray-950 dark:text-white select-none overflow-hidden transition-colors"
         >
           {/* Ambient Background Glow Orbs */}
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary-600/15 rounded-full blur-[120px] pointer-events-none animate-pulse" />
@@ -64,7 +64,7 @@ export default function WebsitePreloader({ onComplete }) {
             <div className="absolute inset-0 rounded-full bg-primary-500/20 blur-xl animate-pulse" />
 
             {/* Outer Circular Track */}
-            <div className="absolute inset-0 rounded-full border-4 border-gray-800/80" />
+            <div className="absolute inset-0 rounded-full border-4 border-gray-200 dark:border-gray-800/80" />
 
             {/* Primary Spinning Gradient Ring */}
             <div
@@ -88,11 +88,11 @@ export default function WebsitePreloader({ onComplete }) {
 
           {/* Brand Title */}
           <div className="text-center mb-7">
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight bg-gradient-to-r from-white via-primary-300 to-amber-300 bg-clip-text text-transparent">
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-primary-600 dark:bg-gradient-to-r dark:from-white dark:via-primary-300 dark:to-amber-300 dark:bg-clip-text dark:text-transparent">
               {BRAND_NAME}
             </h1>
-            <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400 mt-1 flex items-center justify-center gap-1.5">
-              <Sparkles className="w-3 h-3 text-primary-400" />
+            <p className="text-[11px] font-bold tracking-widest uppercase text-gray-500 dark:text-gray-400 mt-1 flex items-center justify-center gap-1.5">
+              <Sparkles className="w-3 h-3 text-primary-600 dark:text-primary-400" />
               Smart Employee & Project Management
             </p>
           </div>
@@ -100,19 +100,19 @@ export default function WebsitePreloader({ onComplete }) {
           {/* Progress Bar & Percentage */}
           <div className="w-72 sm:w-84 max-w-xs space-y-2.5">
             {/* Progress Track */}
-            <div className="h-2 w-full rounded-full bg-gray-900 border border-gray-800 overflow-hidden p-0.5 shadow-inner">
+            <div className="h-2 w-full rounded-full bg-gray-200 border border-gray-300 dark:bg-gray-900 dark:border-gray-800 overflow-hidden p-0.5 shadow-inner">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-primary-600 via-indigo-500 to-cyan-400 shadow-[0_0_15px_rgba(59,130,246,0.6)] transition-all duration-75 ease-out"
+                className="h-full rounded-full bg-gradient-to-r from-primary-600 via-primary-500 to-amber-400 shadow-[0_0_15px_rgba(59,130,246,0.45)] transition-all duration-75 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
 
             {/* Status Text & Numerical Percentage */}
-            <div className="flex items-center justify-between text-xs text-gray-400 font-mono pt-1">
-              <span className="truncate pr-2 text-gray-300 font-sans text-[11px]">
+            <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 font-mono pt-1">
+              <span className="truncate pr-2 text-gray-600 dark:text-gray-300 font-sans text-[11px]">
                 {stage}
               </span>
-              <span className="font-bold text-primary-400 tabular-nums">
+              <span className="font-bold text-primary-600 dark:text-primary-400 tabular-nums">
                 {progress}%
               </span>
             </div>
