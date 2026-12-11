@@ -1,0 +1,104 @@
+import { NavLink, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import {
+  LayoutDashboard, UsersRound, FolderKanban, ListTodo,
+  CalendarCheck, CalendarOff, UserCircle, X, Zap,
+  BarChart3, LogOut
+} from 'lucide-react';
+
+const tlLinks = [
+  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', end: true },
+  { to: '/dashboard/tl-projects', icon: FolderKanban, label: 'My Projects' },
+  { to: '/dashboard/tl-tasks', icon: ListTodo, label: 'Manage Tasks' },
+  { to: '/dashboard/tl-team', icon: UsersRound, label: 'My Team' },
+  { to: '/dashboard/tl-reports', icon: BarChart3, label: 'Reports' },
+  { to: '/dashboard/leaves', icon: CalendarOff, label: 'Leave Requests' },
+];
+
+const empLinks = [
+  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', end: true },
+  { to: '/dashboard/my-tasks', icon: ListTodo, label: 'My Tasks' },
+  { to: '/dashboard/my-projects', icon: FolderKanban, label: 'My Projects' },
+  { to: '/dashboard/attendance', icon: CalendarCheck, label: 'Attendance' },
+  { to: '/dashboard/my-leaves', icon: CalendarOff, label: 'Leave Requests' },
+  { to: '/dashboard/profile', icon: UserCircle, label: 'Profile' },
+];
+
+export default function Sidebar({ open, onClose }) {
+  const { user, logout, isLoggingOut } = useAuth();
+
+  const links = user?.role === 'team_leader' ? tlLinks : empLinks;
+
+  const roleLabel = user?.role === 'team_leader' ? 'Team Leader' : 'Employee';
+
+  return (
+    <aside
+      className={`fixed top-0 left-0 z-40 h-full w-72 bg-white dark:bg-gray-900 border-r border-gray-200
+        dark:border-gray-800 transform transition-transform duration-300 ease-in-out
+        ${open ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
+    >
+      {/* Logo */}
+      <div className="flex items-center justify-between h-16 px-6 border-b border-gray-200 dark:border-gray-800">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center">
+            <Zap className="w-5 h-5 text-white" />
+          </div>
+          <span className="text-xl font-bold bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">
+            Jodify
+          </span>
+        </div>
+        <button onClick={onClose} className="lg:hidden p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+          <X className="w-5 h-5" />
+        </button>
+      </div>
+
+      {/* User Info */}
+      <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-800">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+            <span className="text-primary-700 dark:text-primary-400 font-semibold text-sm">
+              {user?.first_name?.[0]}{user?.last_name?.[0]}
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
+              {user?.first_name} {user?.last_name}
+            </p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{roleLabel}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Nav Links */}
+      <nav className="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+        {links.map(({ to, icon: Icon, label, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            onClick={onClose}
+            className={({ isActive }) =>
+              `sidebar-link ${isActive ? 'active' : ''}`
+            }
+          >
+            <Icon className="w-5 h-5 flex-shrink-0" />
+            <span className="text-sm">{label}</span>
+          </NavLink>
+        ))}
+      </nav>
+
+      {/* Footer */}
+      <div className="p-4 border-t border-gray-200 dark:border-gray-800 space-y-2">
+        <button
+          onClick={logout}
+          disabled={isLoggingOut}
+          className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-red-400 hover:text-red-300 hover:bg-red-950/40 border border-transparent hover:border-red-900/30 transition-all duration-200 disabled:opacity-50 cursor-pointer"
+        >
+          <LogOut className="w-4 h-4" />
+          <span>{isLoggingOut ? 'Signing out...' : 'Sign Out'}</span>
+        </button>
+        <p className="text-[11px] text-gray-500 text-center font-medium">Jodify v1.0</p>
+      </div>
+    </aside>
+  );
+}
