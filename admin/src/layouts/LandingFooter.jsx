@@ -5,6 +5,7 @@ import {
   Linkedin, Disc as Discord, Mail, CheckCircle2, Globe
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { BRAND_LOGO, BRAND_NAME } from '../constants/brand';
 
 export default function LandingFooter() {
   const [email, setEmail] = useState('');
@@ -97,11 +98,13 @@ export default function LandingFooter() {
           {/* Brand Info Column (Span 2) */}
           <div className="col-span-2 space-y-5">
             <Link to="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-600 flex items-center justify-center shadow-md shadow-primary-500/25 group-hover:scale-105 transition-transform">
-                <Zap className="w-5 h-5 text-white" />
-              </div>
+              <img
+                src={BRAND_LOGO}
+                alt={BRAND_NAME}
+                className="w-10 h-10 rounded-xl shadow-md shadow-primary-500/25 group-hover:scale-105 transition-transform"
+              />
               <div className="flex flex-col">
-                <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-primary-600 via-indigo-600 to-primary-700 bg-clip-text text-transparent">
+                <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-primary-500 via-primary-300 to-amber-300 bg-clip-text text-transparent">
                   Jodify
                 </span>
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider -mt-1">
