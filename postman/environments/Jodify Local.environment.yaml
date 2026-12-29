@@ -1,0 +1,10 @@
+name: Jodify Local
+values:
+  - key: base_url
+    value: 'http://localhost:5000'
+  - key: login_email
+    value: admin@jodify.com
+  - key: login_password
+    value: admin123
+  - key: auth_token
+    value: ''

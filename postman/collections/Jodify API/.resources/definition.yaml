@@ -1,0 +1,72 @@
+$kind: collection
+name: Jodify API
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{auth_token}}'
+scripts:
+  - type: http:beforeRequest
+    language: text/javascript
+    code: |-
+      // Auto-login: ensure a valid (non-expiring) JWT is stored in auth_token.
+      const requestUrl = pm.request.url.toString();
+      const urlPath = requestUrl.split('?')[0];
+
+      if (urlPath.endsWith('/auth/login')) {
+        return;
+      }
+
+      function isTokenValid(token) {
+        if (!token) return false;
+        try {
+          const parts = token.split('.');
+          if (parts.length !== 3) return false;
+          let b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4 !== 0) b64 += '=';
+          const payload = JSON.parse(atob(b64));
+          if (!payload.exp) return false;
+          const nowSec = Math.floor(Date.now() / 1000);
+          return payload.exp - nowSec > 60;
+        } catch (e) {
+          console.error('Failed to decode auth_token:', e.message);
+          return false;
+        }
+      }
+
+      const currentToken = pm.environment.get('auth_token');
+
+      if (!isTokenValid(currentToken)) {
+        const baseUrl = pm.environment.get('base_url');
+        pm.sendRequest({
+          url: baseUrl + '/api/auth/login',
+          method: 'POST',
+          header: { 'Content-Type': 'application/json' },
+          body: {
+            mode: 'raw',
+            raw: JSON.stringify({
+              email: pm.environment.get('login_email'),
+              password: pm.environment.get('login_password')
+            })
+          }
+        }, function (err, res) {
+          if (err) {
+            console.error('Auto-login request failed:', err);
+            return;
+          }
+          if (res.code < 200 || res.code >= 300) {
+            console.error('Auto-login failed with status ' + res.code + ': ' + res.text());
+            return;
+          }
+          try {
+            const json = res.json();
+            if (json && json.token) {
+              pm.environment.set('auth_token', json.token);
+            } else {
+              console.error('Auto-login response did not contain a token');
+            }
+          } catch (e) {
+            console.error('Failed to parse login response:', e.message);
+          }
+        });
+      }

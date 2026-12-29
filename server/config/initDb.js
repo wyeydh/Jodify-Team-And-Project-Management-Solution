@@ -11,7 +11,7 @@ const dbConfig = {
   password: process.env.DB_PASSWORD || 'root',
 };
 
-const targetDb = process.env.DB_NAME || 'jodify';
+const targetDb = process.env.DB_NAME || 'jodify1';
 
 async function initDatabase() {
   console.log(`🔌 Checking PostgreSQL connection as "${dbConfig.user}" on ${dbConfig.host}:${dbConfig.port}...`);

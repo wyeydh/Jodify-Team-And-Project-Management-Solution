@@ -1,0 +1,20 @@
+$kind: http-request
+name: ""
+url: http://localhost:5000/api/departments
+method: GET
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Marketing\",\r
+
+    \  \"description\": \"Growth and marketing team\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 1000
